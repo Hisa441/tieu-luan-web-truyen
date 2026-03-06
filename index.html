@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thế Giới Truyện Cổ Tích</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>🧚‍♀️ Thế Giới Truyện</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="#danh-sach-truyen">Truyện Cổ Tích</a></li>
+            </ul>
+        </nav>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm truyện cho bé...">
+            <button onclick="searchStory()">🔍</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Chào mừng bé đến với vương quốc diệu kỳ! 🏰</h2>
+        <p>Cùng khám phá những câu chuyện thú vị và bổ ích mỗi ngày nhé.</p>
+        <a href="#danh-sach-truyen" class="btn-primary" style="text-decoration: none; display: inline-block;">Đọc Truyện Ngay</a>
+    </section>
+
+    <main id="danh-sach-truyen">
+        <h3 class="section-title">🌟 Truyện Hay Cho Bé 🌟</h3>
+        <div class="story-grid">
+            <div class="story-card">
+                <div class="story-image">
+                    <img src="images/khan-do-1.jpg" alt="Bìa truyện Cô Bé Quàng Khăn Đỏ">
+                </div>
+                <h4>Cô Bé Quàng Khăn Đỏ</h4>
+                <p>Truyện cổ tích</p>
+                <a href="doc-truyen.html?id=khan-do" class="btn-read" style="text-decoration: none; display: inline-block;">Đọc ngay</a>
+            </div>
+            
+            <div class="story-card">
+                <div class="story-image">
+                    <img src="images/rua-tho-1.jpg" alt="Bìa truyện Rùa và Thỏ">
+                </div>
+                <h4>Rùa và Thỏ</h4>
+                <p>Truyện ngụ ngôn</p>
+                <a href="doc-truyen.html?id=rua-tho" class="btn-read" style="text-decoration: none; display: inline-block;">Đọc ngay</a>
+            </div>
+
+            <div class="story-card">
+                <div class="story-image">
+                    <img src="images/bach-tuyet-1.jpg" alt="Bìa truyện Bạch Tuyết">
+                </div>
+                <h4>Bạch Tuyết và Bảy Chú Lùn</h4>
+                <p>Truyện cổ tích</p>
+                <a href="doc-truyen.html?id=bach-tuyet" class="btn-read" style="text-decoration: none; display: inline-block;">Đọc ngay</a>
+            </div>
+            
+            <div class="story-card">
+                <div class="story-image">
+                    <img src="images/meo-di-hia-1.jpg" alt="Bìa truyện Mèo Đi Hia">
+                </div>
+                <h4>Chú Mèo Đi Hia</h4>
+                <p>Truyện cổ tích</p>
+                <a href="doc-truyen.html?id=meo-di-hia" class="btn-read" style="text-decoration: none; display: inline-block;">Đọc ngay</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Thế Giới Truyện - Nơi ươm mầm ước mơ cho bé.</p>
+    </footer>
+
+    <script>
+        function searchStory() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.querySelectorAll('.story-card');
+            
+            cards.forEach(card => {
+                let title = card.querySelector('h4').innerText.toLowerCase();
+                if (title.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Bấm Enter để tìm kiếm
+        document.getElementById('searchInput').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                searchStory();
+            }
+        });
+    </script>
+</body>
+</html>

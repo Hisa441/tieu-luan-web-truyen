@@ -1,0 +1,394 @@
+/* =========================================
+   1. RESET CƠ BẢN VÀ CÀI ĐẶT CHUNG
+========================================= */
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background-color: #F8F9FA;
+    color: #333;
+}
+
+/* =========================================
+   2. GIAO DIỆN TRANG CHỦ (INDEX.HTML)
+========================================= */
+/* Header & Navigation */
+header {
+    background-color: #00A8E8; 
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header .logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #47C8FF; 
+}
+
+/* Thanh tìm kiếm */
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 25px;
+    padding: 5px 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    padding: 8px 5px;
+    font-size: 16px;
+    width: 200px;
+    border-radius: 20px;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    margin-left: 5px;
+    transition: transform 0.2s;
+}
+
+.search-box button:hover {
+    transform: scale(1.2);
+}
+
+/* Banner chào mừng (Hero Section) */
+.hero {
+    background-color: #CBF3F0; 
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 5px dashed #2EC4B6;
+}
+
+.hero h2 {
+    font-size: 36px;
+    color: #2EC4B6;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    background-color: #00A8E8; 
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #007CBA; 
+    transition: transform 0.2s;
+}
+
+.btn-primary:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* Danh sách truyện (Main Content) */
+main {
+    padding: 50px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #EF476F;
+    margin-bottom: 40px;
+}
+
+.story-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.story-card {
+    background: white;
+    width: 250px;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+    border: 3px solid transparent;
+    transition: transform 0.3s, border 0.3s;
+}
+
+.story-card:hover {
+    transform: translateY(-10px);
+    border: 3px solid #2EC4B6;
+}
+
+/* Ép ảnh bìa truyện nằm gọn gàng */
+.story-image {
+    height: 150px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; 
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.story-card h4 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.story-card p {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.btn-read {
+    background-color: #2EC4B6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.btn-read:hover {
+    background-color: #259B90;
+}
+
+/* Chân trang (Footer) */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* =========================================
+   3. GIAO DIỆN TRANG ĐỌC TRUYỆN (DOC-TRUYEN.HTML)
+========================================= */
+.reading-section {
+    padding: 30px 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.back-btn-container {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #00A8E8; 
+    font-weight: bold;
+    font-size: 18px;
+    padding: 10px 20px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.storybook-container {
+    background-color: white;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    border: 5px solid #CBF3F0;
+    text-align: center;
+}
+
+.story-title {
+    color: #EF476F;
+    font-size: 32px;
+    margin-bottom: 30px;
+    border-bottom: 3px dashed #47C8FF; 
+    padding-bottom: 15px;
+}
+
+.page-content {
+    min-height: 400px;
+    transition: opacity 0.4s ease-in-out; 
+}
+
+.page-content img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover; 
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.page-content p {
+    font-size: 24px; 
+    color: #333;
+    line-height: 1.6;
+    padding: 0 20px;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #F8F9FA;
+}
+
+.btn-nav {
+    background-color: #2EC4B6;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #259B90;
+    transition: transform 0.2s;
+}
+
+.btn-nav:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.btn-nav:disabled {
+    background-color: #ccc;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#page-indicator {
+    font-size: 20px;
+    font-weight: bold;
+    color: #007CBA; 
+    background-color: #E1F5FE; 
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* =========================================
+   4. HIỂN THỊ TRÊN ĐIỆN THOẠI (RESPONSIVE)
+========================================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .search-box {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .search-box input {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+    
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .story-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .story-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .reading-section {
+        padding: 20px 5%;
+    }
+
+    .storybook-container {
+        padding: 20px;
+    }
+
+    .story-title {
+        font-size: 24px;
+    }
+
+    .page-content p {
+        font-size: 18px; 
+        padding: 0 10px;
+    }
+
+    .controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-nav {
+        width: 100%;
+    }
+}

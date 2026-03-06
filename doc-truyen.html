@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đọc Truyện: Cô Bé Quàng Khăn Đỏ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>🧚‍♀️ Thế Giới Truyện</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="reading-section">
+        <div class="back-btn-container">
+            <a href="index.html" class="btn-back">🔙 Về trang chủ</a>
+        </div>
+
+        <div class="storybook-container">
+            <h2 class="story-title" id="story-title">Cô Bé Quàng Khăn Đỏ</h2>
+            
+            <div class="page-content" id="page-content">
+                <img id="page-image" src="" alt="Hình minh họa">
+                <p id="page-text"></p>
+            </div>
+
+            <div class="controls">
+                <button id="prev-btn" class="btn-nav" onclick="prevPage()">⬅️ Trang Trước</button>
+                <span id="page-indicator">Trang 1</span>
+                <button id="next-btn" class="btn-nav" onclick="nextPage()">Trang Sau ➡️</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
